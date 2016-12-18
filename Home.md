@@ -20,4 +20,4 @@ MailchimpSDK sdk = MailchimpSDK.getInstance();
 sdk.initSDK("your_api_key");
 ```
 
-Check wiki pages on how to use these methods.
+Please go to Methods page for a reference to all the methods and their explanation.
