@@ -20,7 +20,4 @@ MailchimpSDK sdk = MailchimpSDK.getInstance();
 sdk.initSDK("your_api_key");
 ```
 
-## Current methods
-
-* Get lists
-* Get list by ID
+Check wiki pages on how to use these methods.
