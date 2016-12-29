@@ -48,6 +48,30 @@ CreatesListRequest has a few parameters such as name to be defined to be sent as
     public static void deleteList(String id, MailchimpSDK sdk, final Response<Object> responseListener)
 ```
 
+### addMembers
+```
+/**
+     * Batch subscribe or unsubscribe list members. Maximum members allowed to update per call is 500 by Mailchimp API.
+     * @param id List ID required to modify members.
+     * @param request {@link AddMembersRequest} required to send as body parameter
+     * @param sdk SDK required to check if it's initialized and API call.
+     * @param responseListener Listener required to notify onSuccess and onFailure.
+     */
+    public static void addMembers(String id, AddMembersRequest request, MailchimpSDK sdk, final Response<AddMembersResponse> responseListener)
+```
+
+### updateList
+```
+/**
+     * Update the settings for a specific list.
+     * @param id List ID required to update list.
+     * @param request {@link ModifyListRequest} required to send as body parameter
+     * @param sdk SDK required to check if it's initialized and API call.
+     * @param responseListener Listener required to notify onSuccess and onFailure.
+     */
+    public static void updateList(String id, ModifyListRequest request, MailchimpSDK sdk, final Response<ListInfo> responseListener)
+```
+
 # Examples
 ### getLists
 ```
@@ -108,16 +132,4 @@ ListService.deleteList("123456789", sdk, new Response<Object>() {
                 Log.d("Mailchimp", "Error = " + error.getDetail());
             }
         });
-```
-
-### addMembers
-```
-/**
-     * Batch subscribe or unsubscribe list members. Maximum members allowed to update per call is 500 by Mailchimp API.
-     * @param id List ID required to modify members.
-     * @param request {@link AddMembersRequest} required to send as body parameter
-     * @param sdk SDK required to check if it's initialized and API call.
-     * @param responseListener Listener required to notify onSuccess and onFailure.
-     */
-    public static void addMembers(String id, AddMembersRequest request, MailchimpSDK sdk, final Response<AddMembersResponse> responseListener)
 ```
