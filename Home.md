@@ -10,7 +10,7 @@ url 'https://dl.bintray.com/mokshkhurana/moksh/'
 }
 
 dependencies {
-compile 'com.mokshkhurana:mailchimpsdk:1.3'
+compile 'com.mokshkhurana:mailchimpsdk:1.3.1'
 }
 ```
 ## Usage
