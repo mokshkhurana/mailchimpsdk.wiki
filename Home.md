@@ -22,3 +22,6 @@ sdk.initSDK("your_api_key");
 
 ## Methods
 Please go to [Methods](https://github.com/mokshkhurana/mailchimpsdk/wiki/Methods) page for a reference to all the methods and their explanation.
+
+## New Features
+If you'd like me to add new features from Mailchimp API reference, then please create an issue. My main focus is to complete all the basic functionality first, then get to other references.
