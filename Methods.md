@@ -133,3 +133,72 @@ ListService.deleteList("123456789", sdk, new Response<Object>() {
             }
         });
 ```
+
+### addMembers
+```
+Member member = new Member();
+        member.setEmailAddress("test@gmail.com");
+        member.setEmailType("html");
+        member.setStatus(Status.SUBSCRIBED);
+
+        ArrayList<Member> list = new ArrayList<>();
+
+        // Add members to list.
+        list.add(member);
+
+        AddMembersRequest request = new AddMembersRequest();
+        request.setMembers(list);
+        request.setUpdateExisting(true); // Always set this to true to update existing members otherwise you will get an error for those members. New members will be created automatically.
+
+        ListService.addMembers("abcd1234", request, sdk, new Response<AddMembersResponse>() {
+            @Override
+            public void onSuccess(AddMembersResponse response) {
+                Log.d("Mailchimp", "Total items = " + response.getNewMembers().size());
+            }
+
+            @Override
+            public void onFailure(ServiceError serviceError) {
+                Log.d("Mailchimp", "ServiceError = " + serviceError.getDetail());
+            }
+        });
+```
+
+### updateList
+```
+Contact contact = new Contact();
+        contact.setCompany("My company");
+        contact.setAddress1("123 fake street");
+        contact.setCity("toronto");
+        contact.setState("ontario");
+        contact.setZip("L1XL1X");
+        contact.setCountry("CA");
+
+        CampaignDefaults defaults = new CampaignDefaults();
+        defaults.setFromName("Jane Smith");
+        defaults.setFromEmail("test@gmail.com");
+        defaults.setSubject("Test subject");
+        defaults.setLanguage("en");
+
+        ModifyListRequest request = new ModifyListRequest();
+        request.setName("Test List");
+        request.setContact(contact);
+        request.setPermissionReminder("This is a permission reminder");
+        request.setUseArchiveBar(false);
+        request.setCampaignDefaults(defaults);
+        request.setNotifyOnSubscribe("newtest@gmail.com");
+        request.setNotifyOnUnsubscribe("newtest@gmail.com");
+        request.setEmailTypeOption(false);
+        request.setVisibility(Visibility.PUBLIC);
+
+        ListService.updateList("acd1234", request, sdk, new Response<ListInfo>() {
+            @Override
+            public void onSuccess(ListInfo response) {
+                Log.d("Mailchimp", "Total items = " + response.getName());
+            }
+
+            @Override
+            public void onFailure(ServiceError serviceError) {
+                Log.d("Mailchimp", "ServiceError = " + serviceError.getDetail());
+            }
+        });
+```
