@@ -141,6 +141,11 @@ Member member = new Member();
         member.setEmailType("html");
         member.setStatus(Status.SUBSCRIBED);
 
+        MergeFields mergeFields = new MergeFields();
+        mergeFields.setFirstName("test");
+        mergeFields.setLastName("user");
+        member.setMergeFields(mergeFields);
+
         ArrayList<Member> list = new ArrayList<>();
 
         // Add members to list.
