@@ -109,3 +109,15 @@ ListService.deleteList("123456789", sdk, new Response<Object>() {
             }
         });
 ```
+
+### addMembers
+```
+/**
+     * Batch subscribe or unsubscribe list members. Maximum members allowed to update per call is 500 by Mailchimp API.
+     * @param id List ID required to modify members.
+     * @param request {@link AddMembersRequest} required to send as body parameter
+     * @param sdk SDK required to check if it's initialized and API call.
+     * @param responseListener Listener required to notify onSuccess and onFailure.
+     */
+    public static void addMembers(String id, AddMembersRequest request, MailchimpSDK sdk, final Response<AddMembersResponse> responseListener)
+```
